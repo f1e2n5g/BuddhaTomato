@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BuddhaTomato PWA icon — Q 版佛 + 番茄輪廓。SVG master，由 generate-pwa-icons.mjs 轉成 192/512 PNG。 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="64" height="64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#F6F1E7"/>
+      <stop offset="100%" stop-color="#E6DCC6"/>
+    </radialGradient>
+    <linearGradient id="tomato" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C75B3B"/>
+      <stop offset="100%" stop-color="#A0301F"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93A586"/>
+      <stop offset="100%" stop-color="#5F7464"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 番茄底 -->
+  <circle cx="256" cy="282" r="190" fill="url(#tomato)"/>
+
+  <!-- 葉子（5 瓣） -->
+  <g transform="translate(256 110)">
+    <path d="M0 0 Q-50 -50 -90 -10 Q-50 -10 0 -20 Z" fill="url(#leaf)"/>
+    <path d="M0 0 Q50 -50 90 -10 Q50 -10 0 -20 Z" fill="url(#leaf)"/>
+    <path d="M0 0 Q-30 -70 0 -80 Q30 -70 0 -20 Z" fill="url(#leaf)"/>
+    <path d="M0 0 Q-70 0 -70 40 Q-30 20 0 0 Z" fill="url(#leaf)" opacity="0.85"/>
+    <path d="M0 0 Q70 0 70 40 Q30 20 0 0 Z" fill="url(#leaf)" opacity="0.85"/>
+  </g>
+
+  <!-- 佛臉：米色圓 -->
+  <circle cx="256" cy="280" r="120" fill="#F6DCB8"/>
+  <!-- 頭髮（深灰） -->
+  <path d="M150 250 Q170 150 256 158 Q342 150 362 250 Q330 220 256 215 Q182 220 150 250 Z" fill="#54616B"/>
+  <circle cx="256" cy="160" r="22" fill="#54616B"/>
+  <!-- 耳朵 -->
+  <ellipse cx="146" cy="290" rx="18" ry="34" fill="#F6DCB8"/>
+  <ellipse cx="366" cy="290" rx="18" ry="34" fill="#F6DCB8"/>
+  <!-- 眼（閉眼微笑） -->
+  <path d="M210 275 q15 12 30 0" stroke="#3E2A1A" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M272 275 q15 12 30 0" stroke="#3E2A1A" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- 嘴 -->
+  <path d="M236 320 q20 16 40 0" stroke="#3E2A1A" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- 腮紅 -->
+  <ellipse cx="200" cy="320" rx="18" ry="10" fill="#EFA987" opacity="0.7"/>
+  <ellipse cx="312" cy="320" rx="18" ry="10" fill="#EFA987" opacity="0.7"/>
+  <!-- 金身（胸口卍） -->
+  <g transform="translate(256 360)">
+    <rect x="-6" y="-18" width="12" height="36" fill="#C9A227"/>
+    <rect x="-18" y="-6" width="36" height="12" fill="#C9A227"/>
+  </g>
+
+  <!-- 印章（右上） -->
+  <g transform="translate(400 110)">
+    <rect x="-30" y="-30" width="60" height="60" rx="8" fill="#B3402A" stroke="#8E2F33" stroke-width="4"/>
+    <text x="0" y="14" text-anchor="middle" font-family="Noto Serif TC, serif" font-weight="700" font-size="40" fill="#F6F1E7">佛</text>
+  </g>
+</svg>

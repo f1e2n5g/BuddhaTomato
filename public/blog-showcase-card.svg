@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="佛系番茄鐘 BuddhaTomato 部落格展示卡">
+  <defs>
+    <radialGradient id="paperGlow" cx="50%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#2a241c"/>
+      <stop offset="62%" stop-color="#15130f"/>
+      <stop offset="100%" stop-color="#0d0c0a"/>
+    </radialGradient>
+    <linearGradient id="tomato" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d56b4d"/>
+      <stop offset="100%" stop-color="#ad3924"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a9b894"/>
+      <stop offset="100%" stop-color="#627965"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000000" flood-opacity="0.36"/>
+    </filter>
+    <filter id="ringGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#paperGlow)"/>
+  <path d="M0 512 C180 455 285 590 472 520 C650 453 766 530 930 490 C1040 463 1122 397 1200 430 L1200 630 L0 630 Z" fill="#211b13" opacity="0.76"/>
+  <path d="M90 98 C210 34 352 54 454 128" stroke="#8d7757" stroke-width="2" opacity="0.25" fill="none"/>
+  <path d="M830 102 C940 42 1072 48 1154 120" stroke="#8d7757" stroke-width="2" opacity="0.25" fill="none"/>
+
+  <g transform="translate(208 315)" filter="url(#softShadow)">
+    <circle r="174" fill="none" stroke="#c9472e" stroke-width="16" opacity="0.92" filter="url(#ringGlow)"/>
+    <circle r="136" fill="#14120e" opacity="0.72"/>
+    <g transform="scale(0.55) translate(-256 -258)">
+      <circle cx="256" cy="282" r="190" fill="url(#tomato)"/>
+      <g transform="translate(256 110)">
+        <path d="M0 0 Q-50 -50 -90 -10 Q-50 -10 0 -20 Z" fill="url(#leaf)"/>
+        <path d="M0 0 Q50 -50 90 -10 Q50 -10 0 -20 Z" fill="url(#leaf)"/>
+        <path d="M0 0 Q-30 -70 0 -80 Q30 -70 0 -20 Z" fill="url(#leaf)"/>
+        <path d="M0 0 Q-70 0 -70 40 Q-30 20 0 0 Z" fill="url(#leaf)" opacity="0.86"/>
+        <path d="M0 0 Q70 0 70 40 Q30 20 0 0 Z" fill="url(#leaf)" opacity="0.86"/>
+      </g>
+      <circle cx="256" cy="280" r="120" fill="#f4d8b1"/>
+      <path d="M150 250 Q170 150 256 158 Q342 150 362 250 Q330 220 256 215 Q182 220 150 250 Z" fill="#4d5b63"/>
+      <circle cx="256" cy="160" r="22" fill="#4d5b63"/>
+      <ellipse cx="146" cy="290" rx="18" ry="34" fill="#f4d8b1"/>
+      <ellipse cx="366" cy="290" rx="18" ry="34" fill="#f4d8b1"/>
+      <path d="M210 275 q15 12 30 0" stroke="#342417" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M272 275 q15 12 30 0" stroke="#342417" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M236 320 q20 16 40 0" stroke="#342417" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <ellipse cx="200" cy="320" rx="18" ry="10" fill="#efa987" opacity="0.72"/>
+      <ellipse cx="312" cy="320" rx="18" ry="10" fill="#efa987" opacity="0.72"/>
+    </g>
+  </g>
+
+  <g transform="translate(468 126)">
+    <rect x="0" y="0" width="78" height="78" rx="18" fill="#bf4934"/>
+    <text x="39" y="53" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="44" font-weight="700" fill="#f5ead9">佛</text>
+    <text x="104" y="33" font-family="Noto Serif TC, Noto Sans TC, serif" font-size="46" font-weight="700" fill="#f5ead9">佛系番茄鐘</text>
+    <text x="106" y="70" font-family="Inter, ui-sans-serif, sans-serif" font-size="22" letter-spacing="7" fill="#a9987c">BUDDHATOMATO</text>
+  </g>
+
+  <text x="470" y="276" font-family="Noto Serif TC, Noto Sans TC, serif" font-size="54" font-weight="700" fill="#f6efe3">在梵音裡專注，</text>
+  <text x="470" y="344" font-family="Noto Serif TC, Noto Sans TC, serif" font-size="54" font-weight="700" fill="#f6efe3">把倒數歸零記成功德。</text>
+  <text x="472" y="413" font-family="Noto Sans TC, ui-sans-serif, sans-serif" font-size="25" fill="#cbbda4">禪意番茄鐘 · 功德簿 · AI 問神 · Cloudflare Workers PWA</text>
+
+  <g transform="translate(472 474)">
+    <rect x="0" y="0" width="152" height="46" rx="23" fill="#2c261d" stroke="#5a4c36"/>
+    <text x="76" y="30" text-anchor="middle" font-family="Noto Sans TC, ui-sans-serif, sans-serif" font-size="20" fill="#e8dcc8">暮鼓晨鐘</text>
+    <rect x="170" y="0" width="126" height="46" rx="23" fill="#2c261d" stroke="#5a4c36"/>
+    <text x="233" y="30" text-anchor="middle" font-family="Noto Sans TC, ui-sans-serif, sans-serif" font-size="20" fill="#e8dcc8">AI 問神</text>
+    <rect x="314" y="0" width="126" height="46" rx="23" fill="#2c261d" stroke="#5a4c36"/>
+    <text x="377" y="30" text-anchor="middle" font-family="Noto Sans TC, ui-sans-serif, sans-serif" font-size="20" fill="#e8dcc8">功德簿</text>
+  </g>
+</svg>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuddhaTomato — 設計探索</title>
+<link rel="stylesheet" href="css/zen.css">
+<style>
+  body { margin: 0; }
+  .petal-static { position: absolute; width: 10px; height: 14px; border-radius: 50% 50% 50% 0;
+    background: color-mix(in oklch, var(--gold) 70%, var(--paper)); opacity: 0.8; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="js/buddha.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+
+<script type="text/babel">
+window.Buddha.inject();
+
+/* ---------- shared bits ---------- */
+const FD = "var(--font-display)";
+const FB = "var(--font-body)";
+
+function BuddhaView({ styleId, state, size, live = true }) {
+  return (
+    <div className={"buddha-stage state-" + state + (live ? " buddha-live" : "")}
+      style={{ width: size, height: size, position: "relative", "--anim": 1 }}
+      dangerouslySetInnerHTML={{ __html: window.Buddha.svg(styleId) }}>
+    </div>
+  );
+}
+
+function Enso({ size, frac, accent = "var(--cinnabar)", children }) {
+  const C = 2 * Math.PI * 122;
+  return (
+    <div style={{ position: "relative", width: size, height: size, display: "grid", placeItems: "center" }}>
+      <svg viewBox="0 0 260 260" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: "rotate(-90deg)" }}>
+        <circle cx="130" cy="130" r="122" fill="none" stroke="var(--line)" strokeWidth="7"
+          strokeLinecap="round" strokeDasharray="742 24.5"></circle>
+        <circle cx="130" cy="130" r="122" fill="none" stroke={accent} strokeWidth="9"
+          strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * frac}></circle>
+      </svg>
+      {children}
+    </div>
+  );
+}
+
+function Pill({ children, filled, accent }) {
+  return (
+    <span style={{
+      fontFamily: FD, fontSize: 13, letterSpacing: 1, padding: "7px 16px", borderRadius: 999,
+      background: filled ? (accent || "var(--cinnabar)") : "var(--surface)",
+      color: filled ? "var(--paper)" : "var(--ink-soft)",
+      border: filled ? "none" : "1px solid var(--line)",
+      display: "inline-flex", alignItems: "center", gap: 6,
+    }}>{children}</span>
+  );
+}
+
+function Beads({ done }) {
+  return (
+    <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
+      {[0, 1, 2, 3].map((i) => (
+        <span key={i} style={{
+          width: 10, height: 10, borderRadius: "50%",
+          border: "1.5px solid " + (i < done ? "var(--gold)" : "var(--ink-faint)"),
+          background: i < done ? "var(--gold)" : "transparent",
+        }}></span>
+      ))}
+    </div>
+  );
+}
+
+function WoodfishMini({ size = 60, label = true }) {
+  return (
+    <div style={{ display: "grid", justifyItems: "center", gap: 2 }}>
+      <div style={{ width: size }} dangerouslySetInnerHTML={{ __html: window.Buddha.woodfishSVG() }}></div>
+      {label && <span style={{ fontFamily: FD, fontSize: 11, letterSpacing: 2, color: "var(--ink-faint)" }}>電子木魚</span>}
+    </div>
+  );
+}
+
+function MusicPill({ track, accent }) {
+  return (
+    <div style={{
+      display: "inline-flex", alignItems: "center", gap: 12, background: "var(--surface)",
+      border: "1px solid var(--line)", borderRadius: 999, padding: "8px 14px 8px 16px",
+      boxShadow: "var(--shadow-sm)",
+    }}>
+      <span style={{ fontFamily: FD, fontSize: 12, letterSpacing: 2, color: "var(--ink-faint)" }}>梵音</span>
+      <span style={{ fontFamily: FD, fontSize: 13, color: "var(--ink)" }}>{track} ▾</span>
+      <span style={{
+        width: 30, height: 30, borderRadius: "50%", background: "var(--ink)", color: "var(--paper)",
+        display: "grid", placeItems: "center", fontSize: 10,
+      }}>❚❚</span>
+      <span style={{ width: 70, height: 3, borderRadius: 2, background: "var(--line)", position: "relative" }}>
+        <span style={{ position: "absolute", left: "60%", top: -4, width: 11, height: 11, borderRadius: "50%", background: "var(--ink-soft)" }}></span>
+      </span>
+    </div>
+  );
+}
+
+function Header({ compact }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: compact ? "16px 24px 0" : "18px 28px 0" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <span style={{
+          width: 30, height: 30, borderRadius: 6, background: "var(--cinnabar)", color: "#F6F1E7",
+          display: "grid", placeItems: "center", fontFamily: FD, fontWeight: 700, fontSize: 14,
+        }}>佛</span>
+        <span style={{ fontFamily: FD, fontSize: 19, fontWeight: 600, letterSpacing: 2, color: "var(--ink)" }}>佛系番茄鐘</span>
+        <span style={{ fontFamily: FD, fontSize: 11, letterSpacing: 2, color: "var(--ink-faint)" }}>BUDDHATOMATO</span>
+      </div>
+      <div style={{ display: "flex", gap: 8 }}>
+        <Pill>☾ 墨夜</Pill>
+        <Pill>功德簿</Pill>
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ label, value, unit, gold }) {
+  return (
+    <div style={{ background: "var(--paper)", border: "1px solid var(--line)", borderRadius: 12, padding: "10px 14px", display: "grid", gap: 2 }}>
+      <span style={{ fontSize: 11, letterSpacing: 2, color: "var(--ink-faint)", fontFamily: FB }}>{label}</span>
+      <span style={{ fontFamily: FD, fontSize: 22, fontWeight: 600, color: gold ? "var(--gold)" : "var(--ink)" }}>
+        {value}{unit && <span style={{ fontSize: 12, color: "var(--ink-soft)", marginLeft: 2 }}>{unit}</span>}
+      </span>
+    </div>
+  );
+}
+
+/* ---------- Section 1 · 佛像畫風 ---------- */
+function StyleBoard({ styleId, note }) {
+  return (
+    <div style={{ height: "100%", background: "var(--paper)", display: "grid", gridTemplateRows: "1fr auto auto", justifyItems: "center", padding: "18px 16px 16px", gap: 10 }}>
+      <BuddhaView styleId={styleId} state="idle" size={210} />
+      <div style={{ display: "flex", gap: 14 }}>
+        <div style={{ display: "grid", justifyItems: "center", gap: 4 }}>
+          <BuddhaView styleId={styleId} state="focus" size={96} live={false} />
+          <span style={{ fontFamily: FD, fontSize: 11, letterSpacing: 2, color: "var(--ink-faint)" }}>專注 · 光環</span>
+        </div>
+        <div style={{ display: "grid", justifyItems: "center", gap: 4 }}>
+          <BuddhaView styleId={styleId} state="break" size={96} live={false} />
+          <span style={{ fontFamily: FD, fontSize: 11, letterSpacing: 2, color: "var(--ink-faint)" }}>休息 · 奉茶</span>
+        </div>
+      </div>
+      <p style={{ margin: 0, fontFamily: FB, fontSize: 12, lineHeight: 1.7, color: "var(--ink-soft)", textAlign: "center", maxWidth: 250 }}>{note}</p>
+    </div>
+  );
+}
+
+/* ---------- Section 2 · 版面方向 ---------- */
+function LayoutA() {
+  return (
+    <div style={{ height: "100%", background: "var(--paper)", position: "relative", display: "grid", gridTemplateRows: "auto 1fr auto", overflow: "hidden" }}>
+      <Header />
+      <div style={{ display: "grid", justifyItems: "center", alignContent: "center", gap: 10 }}>
+        <div style={{ display: "flex", gap: 4, background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 999, padding: 4 }}>
+          <Pill filled>專注 25</Pill><Pill>小憩 5</Pill><Pill>長憩 15</Pill>
+        </div>
+        <div style={{ position: "relative" }}>
+          <Enso size={230} frac={0.28}>
+            <BuddhaView styleId="ink" state="focus" size={158} />
+          </Enso>
+          <span className="petal-static" style={{ left: -8, top: 40 }}></span>
+          <span className="petal-static" style={{ right: -4, top: 90, transform: "rotate(120deg)" }}></span>
+          <span className="petal-static" style={{ left: 30, bottom: -6, transform: "rotate(220deg)" }}></span>
+        </div>
+        <div style={{ fontFamily: FD, fontSize: 52, fontWeight: 600, letterSpacing: 3, color: "var(--ink)", lineHeight: 1 }}>18:42</div>
+        <Beads done={2} />
+        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <Pill>重置</Pill>
+          <span style={{ fontFamily: FD, fontSize: 15, letterSpacing: 5, textIndent: 5, padding: "10px 36px", borderRadius: 999, background: "var(--cinnabar)", color: "var(--paper)", boxShadow: "var(--shadow)" }}>暫停</span>
+        </div>
+        <span style={{ fontFamily: FD, fontSize: 14, letterSpacing: 3, color: "var(--ink-faint)" }}>應無所住，而生其心</span>
+      </div>
+      <div style={{ display: "grid", placeItems: "center", paddingBottom: 16 }}>
+        <MusicPill track="心經 · 雨夜 Lofi" />
+      </div>
+      <div style={{ position: "absolute", right: 22, bottom: 70 }}><WoodfishMini /></div>
+      <div style={{ position: "absolute", left: 26, top: "50%", transform: "translateY(-50%)", writingMode: "vertical-rl", fontFamily: FD, fontSize: 11, letterSpacing: 8, color: "var(--ink-faint)", opacity: 0.65 }}>一呼一吸 · 自在當下</div>
+    </div>
+  );
+}
+
+function LayoutB() {
+  const week = [12, 50, 25, 75, 0, 100, 60];
+  return (
+    <div style={{ height: "100%", background: "var(--paper)", display: "grid", gridTemplateRows: "auto 1fr", overflow: "hidden" }}>
+      <Header />
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 300px", gap: 18, padding: "14px 28px 22px" }}>
+        <div style={{ display: "grid", justifyItems: "center", alignContent: "center", gap: 12, background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 18, boxShadow: "var(--shadow-sm)" }}>
+          <div style={{ display: "flex", gap: 4 }}>
+            <Pill filled>專注 25</Pill><Pill>小憩 5</Pill><Pill>長憩 15</Pill>
+          </div>
+          <Enso size={200} frac={0.62}>
+            <BuddhaView styleId="sticker" state="focus" size={140} />
+          </Enso>
+          <div style={{ fontFamily: FD, fontSize: 46, fontWeight: 600, letterSpacing: 3, color: "var(--ink)", lineHeight: 1 }}>09:31</div>
+          <Beads done={3} />
+          <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+            <Pill>重置</Pill>
+            <span style={{ fontFamily: FD, fontSize: 14, letterSpacing: 4, padding: "9px 30px", borderRadius: 999, background: "var(--cinnabar)", color: "var(--paper)" }}>暫停</span>
+          </div>
+        </div>
+        <div style={{ display: "grid", gap: 12, alignContent: "start" }}>
+          <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 14, padding: 14, display: "grid", gap: 10 }}>
+            <span style={{ fontFamily: FD, fontSize: 13, letterSpacing: 3, color: "var(--ink)" }}>功德簿</span>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <StatCard label="今日功德" value="3" gold />
+              <StatCard label="累積功德" value="128" gold />
+            </div>
+            <div style={{ display: "flex", alignItems: "flex-end", gap: 7, height: 54, padding: "0 4px" }}>
+              {week.map((h, i) => (
+                <span key={i} style={{ flex: 1, height: Math.max(h * 0.5, 3) + "%", minHeight: 3, borderRadius: 3, background: i === 5 ? "var(--cinnabar)" : "var(--ink-faint)", opacity: i === 5 ? 1 : 0.5 }}></span>
+              ))}
+            </div>
+          </div>
+          <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 14, padding: 14, display: "grid", gap: 8 }}>
+            <span style={{ fontFamily: FD, fontSize: 13, letterSpacing: 3, color: "var(--ink)" }}>梵音</span>
+            {["心經 · 雨夜 Lofi", "南無阿彌陀佛 · 晚課", "禪定 · 無人聲"].map((t, i) => (
+              <div key={t} style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: FD, fontSize: 13, color: i === 0 ? "var(--cinnabar)" : "var(--ink-soft)" }}>
+                <span style={{ fontSize: 10 }}>{i === 0 ? "▮▮" : "▶"}</span>{t}
+              </div>
+            ))}
+          </div>
+          <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 14, padding: "12px 14px", fontFamily: FD, fontSize: 13, letterSpacing: 2, color: "var(--ink-faint)" }}>
+            「雲在青天，水在瓶」
+          </div>
+        </div>
+      </div>
+      <div style={{ position: "absolute", right: 24, bottom: 20 }}><WoodfishMini size={48} label={false} /></div>
+    </div>
+  );
+}
+
+function LayoutC() {
+  return (
+    <div className="theme-dark" style={{ height: "100%", background: "var(--paper)", position: "relative", display: "grid", placeItems: "center", overflow: "hidden" }}>
+      <div style={{ display: "grid", justifyItems: "center", gap: 18 }}>
+        <Enso size={180} frac={0.4} accent="var(--cinnabar)">
+          <BuddhaView styleId="papercut" state="focus" size={124} />
+        </Enso>
+        <div style={{ fontFamily: FD, fontSize: 58, fontWeight: 500, letterSpacing: 6, color: "var(--ink)", lineHeight: 1 }}>14:55</div>
+        <div style={{ display: "flex", gap: 8 }}>
+          {[0, 1, 2].map((i) => (
+            <span key={i} style={{ width: 6, height: 6, borderRadius: "50%", background: i === 0 ? "var(--cinnabar)" : "var(--ink-faint)", opacity: i === 0 ? 1 : 0.5 }}></span>
+          ))}
+        </div>
+        <span style={{
+          width: 54, height: 54, borderRadius: "50%", border: "1.5px solid var(--ink-soft)",
+          display: "grid", placeItems: "center", fontFamily: FD, fontSize: 17, color: "var(--ink)",
+        }}>止</span>
+      </div>
+      <div style={{ position: "absolute", right: 36, top: 48, writingMode: "vertical-rl", fontFamily: FD, fontSize: 14, letterSpacing: 10, color: "var(--ink-soft)" }}>本來無一物</div>
+      <div style={{ position: "absolute", left: 36, bottom: 36, display: "flex", gap: 14, alignItems: "center", color: "var(--ink-faint)", fontFamily: FD, fontSize: 12, letterSpacing: 2 }}>
+        <span>♪ 梵音</span><span>☾</span>
+      </div>
+      <div style={{ position: "absolute", right: 30, bottom: 26, opacity: 0.9 }}><WoodfishMini size={44} label={false} /></div>
+    </div>
+  );
+}
+
+/* ---------- canvas ---------- */
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="styles" title="① Q 版佛像畫風" subtitle="手繪 SVG · 三種方向，各含 待機（呼吸）/ 專注（光環）/ 休息（奉茶）狀態 — 可在原型 Tweaks 即時切換">
+        <DCArtboard id="ink" label="A · 墨筆白描" width={300} height={430}>
+          <StyleBoard styleId="ink" note="純墨線、宣紙留白，最貼近禪意；線條隨亮暗模式變色，與 Ensō 圓相同語彙。" />
+        </DCArtboard>
+        <DCArtboard id="sticker" label="B · 圓潤貼紙" width={300} height={430}>
+          <StyleBoard styleId="sticker" note="厚描邊＋暖膚色＋腮紅，最「Q」最親人；朱砂袈裟會跟著色票 Tweak 變化。" />
+        </DCArtboard>
+        <DCArtboard id="papercut" label="C · 剪紙平塗" width={300} height={430}>
+          <StyleBoard styleId="papercut" note="無描邊幾何色塊，抹茶袈裟＋金色平塗光環，現代安靜，適合長時間注視。" />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="layouts" title="② 版面方向" subtitle="三個整體佈局 — 原型目前實作 A，B/C 可再指定改造">
+        <DCArtboard id="layout-a" label="A · 圓相居中（計畫書方案）" width={840} height={620}>
+          <LayoutA />
+        </DCArtboard>
+        <DCArtboard id="layout-b" label="B · 殿堂雙欄（功德簿常駐）" width={840} height={620}>
+          <LayoutB />
+        </DCArtboard>
+        <DCArtboard id="layout-c" label="C · 掛軸極簡（墨夜示範）" width={840} height={620}>
+          <LayoutC />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

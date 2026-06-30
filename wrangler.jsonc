@@ -1,0 +1,44 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "buddhatomato",
+	"main": "src/server/index.ts",
+	"compatibility_date": "2026-06-10",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "./dist/client/client",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"observability": {
+		"enabled": true
+	},
+	"vars": {
+		"COOKIE_NAME": "bt_session",
+		"TRACK_PSEUDO_PREFIX": "synth://",
+		"MINIMAX_API_BASE": "https://api.minimaxi.com",
+		"MINIMAX_MUSIC_MODEL": "music-2.6",
+		"MINIMAX_CHAT_MODEL": "MiniMax-M3"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "buddhatomato",
+			"database_id": "1967418c-11ad-4806-9edb-8af715d55c85",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MUSIC",
+			"bucket_name": "buddhatomato-music"
+		}
+	],
+	"placement": {
+		"mode": "smart"
+	}
+}

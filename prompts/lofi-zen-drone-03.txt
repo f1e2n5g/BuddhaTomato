@@ -1,0 +1,29 @@
+禪定・無人聲 · lofi-zen-drone-03
+============================================================
+
+Category : focus
+Recommended R2 key : tracks/lofi-zen-drone-03.mp3
+Replicate model    : minimax/music-2.6
+is_instrumental    : true
+sample_rate        : 44100
+audio_format       : mp3
+
+------------------------------------------------------------
+prompt
+------------------------------------------------------------
+Minimal ambient lo-fi, drone-forward, very slow 60 BPM, key of D minor,
+sustained tanpura-style harmonium pad, occasional sparse wooden temple-block
+hits, no drums, no vocals, deep cathedral reverb tail, soft breath of wind
+through pine trees, distant Tibetan singing bowl every 30 seconds,
+faint vinyl crackle, intended for seated meditation and deep focus,
+extremely low energy, contemplative, grounding, 240 seconds.
+
+------------------------------------------------------------
+CLI
+------------------------------------------------------------
+replicate run minimax/music-2.6 \
+  -i prompt="..." \
+  -i is_instrumental=true \
+  -i sample_rate=44100 \
+  -i audio_format=mp3 \
+  > lofi-zen-drone-03.mp3

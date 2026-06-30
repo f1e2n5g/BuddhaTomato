@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="admin-doc">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曲目管理 · 佛系番茄鐘</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/src/client/styles/zen.css">
+<style>
+  html.admin-doc, html.admin-doc body { height: auto; min-height: 100%; overflow-y: auto; }
+  body.zen-app.admin-page { min-height: 100vh; overflow-x: hidden; overflow-y: auto; }
+  .admin-shell { max-width: 880px; margin: 0 auto; padding: 28px 24px 60px; display: grid; gap: 24px; }
+  .admin-shell header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .admin-shell h1 { font-family: var(--font-display); font-size: 22px; letter-spacing: 3px; margin: 0; }
+  .admin-shell .sub { color: var(--ink-faint); font-size: 13px; letter-spacing: 1px; }
+  .admin-shell a.back { color: var(--ink-soft); text-decoration: none; font-family: var(--font-display); letter-spacing: 2px; font-size: 13px; }
+  .admin-shell a.back:hover { color: var(--accent); }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: var(--shadow-sm); }
+  .card h2 { font-family: var(--font-display); font-size: 15px; letter-spacing: 3px; margin: 0 0 14px; }
+  .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-form .full { grid-column: 1 / -1; }
+  .field { display: grid; gap: 5px; }
+  .field label { font-size: 12px; letter-spacing: 2px; color: var(--ink-faint); }
+  .field input, .field select, .field textarea {
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    font-family: var(--font-body); font-size: 14px; padding: 10px 12px; border-radius: 8px; outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+  .field textarea { min-height: 92px; resize: vertical; font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 12.5px; }
+  .row { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 10px; }
+
+  table.tracks { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.tracks th, table.tracks td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  table.tracks th { font-family: var(--font-display); font-size: 12px; letter-spacing: 2px; color: var(--ink-faint); font-weight: 600; }
+  table.tracks td.id { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 12px; color: var(--ink-soft); }
+  table.tracks td.title { font-family: var(--font-display); letter-spacing: 1px; }
+  table.tracks .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; letter-spacing: 1px; }
+  table.tracks .pill.focus { background: color-mix(in oklch, var(--cinnabar) 14%, var(--paper)); color: var(--cinnabar); }
+  table.tracks .pill.break { background: color-mix(in oklch, var(--matcha) 18%, var(--paper)); color: var(--matcha); }
+  table.tracks .pill.synth { background: color-mix(in oklch, var(--gold) 18%, var(--paper)); color: color-mix(in oklch, var(--gold) 60%, var(--ink)); }
+  table.tracks .actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+  .msg { font-size: 13px; padding: 10px 14px; border-radius: 8px; }
+  .msg.ok { background: color-mix(in oklch, var(--matcha) 18%, var(--paper)); color: var(--matcha); }
+  .msg.err { background: color-mix(in oklch, var(--cinnabar) 18%, var(--paper)); color: var(--cinnabar); }
+
+  .progress { width: 100%; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; display: none; }
+  .progress > i { display: block; height: 100%; background: var(--accent); width: 0%; transition: width .15s ease; }
+  .progress.show { display: block; }
+
+  .stat-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 640px) {
+    .grid-form { grid-template-columns: 1fr; }
+    table.tracks th.id, table.tracks td.id, table.tracks th.prompt, table.tracks td.prompt { display: none; }
+  }
+</style>
+</head>
+<body class="zen-app admin-page">
+  <div class="admin-shell">
+    <header>
+      <div>
+        <h1>曲目管理 · 住持後台</h1>
+        <div class="sub">Music 2.6 生成的 lofi 佛經音檔 · 上傳到 R2 · 同步 D1</div>
+      </div>
+      <a class="back" href="/">← 回到番茄鐘</a>
+    </header>
+
+    <div id="gate" class="card" style="display:none;">
+      <h2>業障太重</h2>
+      <p style="color:var(--ink-soft); font-size:13.5px; line-height:1.8;">
+        <span id="gateMsg">這個頁面只有住持（admin）能進入。請先回首頁登入。</span>
+      </p>
+    </div>
+
+    <div id="admin" style="display:none; gap:24px;">
+      <!-- 系統統計 -->
+      <section class="card">
+        <h2>系統概況</h2>
+        <div id="statsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:16px;">
+          <div class="stat-box">
+            <div class="stat-value" id="statUsers">—</div>
+            <div class="stat-label">註冊用戶</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statSessions">—</div>
+            <div class="stat-label">總會話數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statTracks">—</div>
+            <div class="stat-label">曲目數量</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statFocusMin">—</div>
+            <div class="stat-label">總專注分鐘</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statTodaySessions">—</div>
+            <div class="stat-label">今日會話</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statTodayMin">—</div>
+            <div class="stat-label">今日專注分鐘</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>上傳新曲</h2>
+        <form id="uploadForm" class="grid-form">
+          <div class="field">
+            <label for="trackId">ID（檔名用，僅限小寫字母／數字／- _）</label>
+            <input id="trackId" name="id" required pattern="^[a-z0-9][a-z0-9-_]{0,63}$" placeholder="lofi-heart-sutra-01">
+          </div>
+          <div class="field">
+            <label for="trackTitle">標題</label>
+            <input id="trackTitle" name="title" required placeholder="心經・雨夜 Lofi">
+          </div>
+          <div class="field">
+            <label for="trackCategory">類別</label>
+            <select id="trackCategory" name="category" required>
+              <option value="focus">專注（focus）</option>
+              <option value="break">休息（break）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="trackFile">音檔（mp3 / m4a / ogg，&le; 25MB）</label>
+            <input id="trackFile" name="file" type="file" accept="audio/*" required>
+          </div>
+          <div class="field full">
+            <label for="trackPrompt">來源提示詞（選填，存進 D1 方便重生）</label>
+            <textarea id="trackPrompt" name="sourcePrompt" placeholder="Lo-fi hip-hop meditation beat, 72 BPM, A minor, ..."></textarea>
+          </div>
+          <div class="full">
+            <div id="uploadMsg" class="msg" style="display:none;"></div>
+            <div id="uploadProgress" class="progress"><i></i></div>
+          </div>
+          <div class="full row">
+            <button class="btn-primary" type="submit">上傳</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>現有曲目</h2>
+        <div id="tracksMsg" class="msg" style="display:none;"></div>
+        <table class="tracks">
+          <thead>
+            <tr>
+              <th>標題</th>
+              <th>類別</th>
+              <th class="id">ID</th>
+              <th>來源</th>
+              <th>狀態</th>
+              <th class="prompt">prompt</th>
+              <th style="text-align:right;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="tracksBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 用戶管理 -->
+      <section class="card">
+        <h2>用戶管理</h2>
+        <div id="usersMsg" class="msg" style="display:none;"></div>
+        <table class="tracks">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>角色</th>
+              <th>註冊時間</th>
+              <th style="text-align:right;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 最近會話 -->
+      <section class="card">
+        <h2>最近 50 筆會話記錄</h2>
+        <div id="sessionsMsg" class="msg" style="display:none;"></div>
+        <table class="tracks">
+          <thead>
+            <tr>
+              <th>用戶</th>
+              <th>類型</th>
+              <th>時長（分鐘）</th>
+              <th>開始時間</th>
+              <th>完成時間</th>
+            </tr>
+          </thead>
+          <tbody id="sessionsBody"></tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="/src/client/admin.ts"></script>
+</body>
+</html>

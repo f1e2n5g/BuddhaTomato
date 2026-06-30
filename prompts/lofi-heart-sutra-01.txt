@@ -1,0 +1,37 @@
+心經・雨夜 Lofi · lofi-heart-sutra-01
+============================================================
+
+Category : focus
+Recommended R2 key : tracks/lofi-heart-sutra-01.mp3
+Replicate model    : minimax/music-2.6
+is_instrumental    : true
+sample_rate        : 44100
+audio_format       : mp3
+
+------------------------------------------------------------
+prompt (直接複製貼到 Replicate 的 prompt 欄位)
+------------------------------------------------------------
+Lo-fi hip-hop meditation beat, 72 BPM, key of A minor, warm vintage Rhodes
+piano chords, soft boom-bap drum machine with a tight rim-click and shuffle,
+deep round sub-bass, vinyl crackle and tape hiss, soft rain on a tiled
+rooftop in the background, distant Tibetan singing-bowl accents at the start
+of every fourth bar, occasional short throat-chant vocal fragment pitched
+down and filtered through a cassette tape (used as texture, no lead vocal),
+gentle reverb tail, calm and contemplative, slightly melancholic, late-night
+sutra-study session, 180 seconds, no spoken words.
+
+------------------------------------------------------------
+CLI 一次完成（需先 export REPLICATE_API_TOKEN）
+------------------------------------------------------------
+replicate run minimax/music-2.6 \
+  -i prompt="$(cat prompts/lofi-heart-sutra-01.txt | sed -n '/^prompt/,/^---/p' | sed '1d;$d')" \
+  -i is_instrumental=true \
+  -i sample_rate=44100 \
+  -i audio_format=mp3 \
+  > lofi-heart-sutra-01.mp3
+
+wrangler r2 object put buddhatomato-music tracks/lofi-heart-sutra-01.mp3 \
+  --file ./lofi-heart-sutra-01.mp3 --content-type audio/mpeg
+
+# 再到 /admin.html 用同樣 ID 上傳（admin 上傳會自動寫 D1 row）；或直接：
+# wrangler d1 execute DB --remote --command "INSERT INTO tracks (id,title,category,r2_key,uploaded_by) VALUES ('lofi-heart-sutra-01','心經・雨夜 Lofi','focus','tracks/lofi-heart-sutra-01.mp3',(SELECT id FROM users WHERE is_admin=1 LIMIT 1));"

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>佛系番茄鐘 BuddhaTomato</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/src/client/styles/zen.css">
+</head>
+<body class="zen-app">
+
+  <div class="v-text left">一呼一吸 · 自在當下</div>
+
+  <div class="app-shell" data-screen-label="主畫面">
+
+    <header class="top-bar">
+      <div class="brand">
+        <span class="seal">佛</span>
+        <h1>佛系番茄鐘</h1>
+        <span class="en">BUDDHATOMATO</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="darkBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+          </svg>
+          <span id="darkLabel">墨夜</span>
+        </button>
+        <button class="icon-btn" id="statsBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M2.5 13.5v-4M6.5 13.5v-7M10.5 13.5v-5M14 13.5V3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+          </svg>
+          <span>功德簿</span>
+        </button>
+        <button class="icon-btn" id="oracleBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2.2l1.1 3.4 3.6.1-2.8 2.1 1 3.5L8 9.3l-2.9 2 1-3.5-2.8-2.1 3.6-.1L8 2.2Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"></path>
+          </svg>
+          <span>問神</span>
+        </button>
+        <button class="icon-btn" id="woodfishPageBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3.2 9.1c0-2.7 2.1-4.7 4.8-4.7s4.8 2 4.8 4.7c0 2.2-1.8 3.9-4.8 3.9s-4.8-1.7-4.8-3.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"></path>
+            <path d="M5 9.8c1.8 1 4.2 1 6 0M11 4.4l2.5-2.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+          </svg>
+          <span>木魚</span>
+        </button>
+        <button class="icon-btn" id="loginBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="5.5" r="2.8" stroke="currentColor" stroke-width="1.4"></circle>
+            <path d="M2.8 13.5a5.4 5.4 0 0 1 10.4 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+          </svg>
+          <span>登入</span>
+        </button>
+        <button class="user-chip" id="userChip" type="button" title="點擊登出" style="display: none;">
+          <span>🙏</span>
+          <span id="userName"></span>
+        </button>
+        <a class="icon-btn" id="adminLink" href="admin.html" title="曲目管理（住持專用）" style="display:none;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2v2M8 12v2M2 8h2M12 8h2M3.8 3.8l1.4 1.4M10.8 10.8l1.4 1.4M3.8 12.2l1.4-1.4M10.8 5.2l1.4-1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+            <circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"></circle>
+          </svg>
+          <span>管理</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="stage">
+
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="focus" type="button">專注 25</button>
+        <button class="mode-tab" data-mode="short_break" type="button">小憩 5</button>
+        <button class="mode-tab" data-mode="long_break" type="button">長憩 15</button>
+      </div>
+
+      <div class="enso-wrap">
+        <svg class="enso-ring" viewBox="0 0 260 260">
+          <defs>
+            <filter id="brushRough" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="3"></feDisplacementMap>
+            </filter>
+          </defs>
+          <circle class="track" cx="130" cy="130" r="122" fill="none" stroke-width="7"
+                  stroke-linecap="round" stroke-dasharray="742 24.5" filter="url(#brushRough)"></circle>
+          <circle class="progress" cx="130" cy="130" r="122" fill="none" stroke-width="9"
+                  stroke-linecap="round" filter="url(#brushRough)"></circle>
+        </svg>
+        <div class="buddha-stage state-idle buddha-live" id="buddhaStage">
+          <div class="petals" id="petals"></div>
+          <div id="buddhaHolder" style="width: 100%; height: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="time-display" id="timeText">25:00</div>
+
+      <div class="round-beads" id="beads" title="四顆一輪，圓滿入長憩">
+        <span class="bead"></span>
+        <span class="bead"></span>
+        <span class="bead"></span>
+        <span class="bead"></span>
+      </div>
+
+      <div class="session-strip" aria-live="polite">
+        <span id="modeStatus">專注 · 一念開始</span>
+        <span id="ambientStatus">梵音 · 山澗流水</span>
+      </div>
+
+      <div class="controls">
+        <button class="btn-ghost" id="resetBtn" type="button">重置</button>
+        <button class="btn-primary" id="startBtn" type="button">開始</button>
+      </div>
+
+      <div class="zen-quote" id="quote"></div>
+
+    </main>
+
+    <footer class="music-bar">
+      <div class="music-inner" id="musicInner">
+        <div class="music-controls">
+          <span class="music-label">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path d="M5.5 12.5V3.5l7-1.5v9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+              <circle cx="4" cy="12.5" r="1.8" stroke="currentColor" stroke-width="1.4"></circle>
+              <circle cx="11" cy="11.5" r="1.8" stroke="currentColor" stroke-width="1.4"></circle>
+            </svg>
+            梵音
+          </span>
+          <select class="source-select" id="audioSourceSelect" aria-label="音源">
+            <option value="builtin">內建梵音</option>
+            <option value="chillbuddha">ChillBuddha 佛教 Lofi</option>
+          </select>
+          <select class="track-select" id="trackSelect"></select>
+          <div class="ambient-chips" id="ambientChips" aria-label="梵音快選"></div>
+          <button class="play-btn" id="playBtn" type="button" aria-label="播放／暫停">
+            <svg id="playIcon" width="13" height="13" viewBox="0 0 14 14">
+              <path d="M3.5 1.8v10.4L12 7Z" fill="currentColor"></path>
+            </svg>
+            <svg id="pauseIcon" width="13" height="13" viewBox="0 0 14 14" style="display: none;">
+              <rect x="2.5" y="2" width="3.2" height="10" rx="1" fill="currentColor"></rect>
+              <rect x="8.3" y="2" width="3.2" height="10" rx="1" fill="currentColor"></rect>
+            </svg>
+          </button>
+          <span class="vol-wrap">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M2.5 6v4h2.8L9 13V3L5.3 6H2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path>
+              <path d="M11.5 5.5a3.6 3.6 0 0 1 0 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+            </svg>
+            <input type="range" class="vol" id="vol" min="0" max="100" value="70">
+          </span>
+          <button class="bili-view-btn" id="biliViewBtn" type="button" hidden>小窗</button>
+        </div>
+        <div class="bili-player-shell" id="biliPlayerShell" hidden>
+          <iframe
+            class="bili-player"
+            id="biliPlayer"
+            title="Bilibili 梵音播放器"
+            loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="woodfish-corner" id="woodfish" title="點我敲木魚">
+    <div class="wf-svg"></div>
+    <span class="wf-label">電子木魚</span>
+  </div>
+
+  <section class="woodfish-page" id="woodfishPage" aria-label="電子木魚專注頁" aria-hidden="true" data-screen-label="電子木魚">
+    <div class="woodfish-page-head">
+      <button class="icon-btn" id="woodfishPageClose" type="button" aria-label="回主畫面">回主畫面</button>
+      <div class="woodfish-page-status">
+        <span id="woodfishPageMode">專注 · 一念開始</span>
+        <span id="woodfishPageAmbient">梵音 · 山澗流水</span>
+      </div>
+    </div>
+    <main class="woodfish-page-main">
+      <button class="woodfish-altar" id="woodfishAltar" type="button" aria-label="敲木魚">
+        <span class="woodfish-altar-svg" id="woodfishAltarSvg"></span>
+      </button>
+      <div class="woodfish-page-time" id="woodfishPageTime">25:00</div>
+      <div class="woodfish-page-count" id="woodfishPageCount">本頁 0 響</div>
+    </main>
+  </section>
+
+  <div class="stats-scrim" id="statsScrim"></div>
+  <aside class="stats-panel" id="statsPanel" data-screen-label="功德簿">
+    <div class="stats-head">
+      <h2>功德簿</h2>
+      <button class="stats-close" id="statsClose" type="button" aria-label="關閉">✕</button>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card gold">
+        <span class="label">今日功德</span>
+        <span class="value"><span id="stToday">0</span></span>
+      </div>
+      <div class="stat-card gold">
+        <span class="label">累積功德</span>
+        <span class="value"><span id="stTotal">0</span></span>
+      </div>
+      <div class="stat-card">
+        <span class="label">連續天數</span>
+        <span class="value"><span id="stStreak">0</span><span class="unit">天</span></span>
+      </div>
+      <div class="stat-card">
+        <span class="label">今日專注</span>
+        <span class="value"><span id="stTodayMin">0</span><span class="unit">分</span></span>
+      </div>
+    </div>
+    <div class="week-chart-wrap">
+      <div class="label">本週專注（分鐘）</div>
+      <svg id="weekChart" viewBox="0 0 300 120" width="100%"></svg>
+    </div>
+    <p class="stats-note" id="statsNote">專注倒數完整到 00:00 才會累計功德。未登入時統計儲存於本機；登入後會同步至雲端。</p>
+  </aside>
+
+  <div class="oracle-scrim" id="oracleScrim"></div>
+  <aside class="oracle-panel" id="oraclePanel" data-screen-label="AI 解答">
+    <div class="oracle-head">
+      <div>
+        <span class="oracle-kicker">AI 解答</span>
+        <h2>問神</h2>
+      </div>
+      <button class="stats-close" id="oracleClose" type="button" aria-label="關閉">✕</button>
+    </div>
+    <div class="oracle-tabs" role="tablist" aria-label="神系">
+      <button class="oracle-tab active" data-pantheon="east" type="button">東方</button>
+      <button class="oracle-tab" data-pantheon="west" type="button">西方</button>
+    </div>
+    <div class="deity-grid" id="deityGrid"></div>
+    <form class="oracle-form" id="oracleForm">
+      <label class="oracle-label" for="oracleQuestion">問題</label>
+      <textarea id="oracleQuestion" maxlength="1200" rows="5" placeholder="把此刻卡住的事放在這裡"></textarea>
+      <div class="oracle-actions">
+        <span class="oracle-status" id="oracleStatus"></span>
+        <button class="btn-primary" id="oracleAsk" type="submit">請示</button>
+      </div>
+    </form>
+    <article class="oracle-answer" id="oracleAnswer" aria-live="polite">
+      <span class="oracle-empty">靜候一問</span>
+    </article>
+  </aside>
+
+  <div class="modal-scrim" id="loginScrim"></div>
+  <div class="modal-card" id="loginModal" role="dialog" aria-label="登入" data-screen-label="登入彈窗">
+    <h2>登入 · 註冊
+      <button class="stats-close" id="loginClose" type="button" aria-label="關閉">✕</button>
+    </h2>
+    <p class="modal-sub">未登入也能使用計時器，統計存於本機；登入後同步至雲端。首位註冊者將成為管理員。</p>
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="loginEmail">EMAIL</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="loginPw">密碼</label>
+        <input id="loginPw" type="password" placeholder="至少 6 碼" autocomplete="current-password">
+        <span class="err" id="loginErr"></span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="registerGo" type="button">註冊</button>
+        <button class="btn-primary" id="loginGo" type="submit">登入</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="session-toast" id="toast"></div>
+
+  <script type="module" src="/src/client/main.ts"></script>
+
+</body>
+</html>

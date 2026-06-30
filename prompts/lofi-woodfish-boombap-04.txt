@@ -1,0 +1,30 @@
+木魚 Boom Bap · lofi-woodfish-boombap-04
+============================================================
+
+Category : break
+Recommended R2 key : tracks/lofi-woodfish-boombap-04.mp3
+Replicate model    : minimax/music-2.6
+is_instrumental    : true
+sample_rate        : 44100
+audio_format       : mp3
+
+------------------------------------------------------------
+prompt
+------------------------------------------------------------
+Lo-fi boom bap, 88 BPM, key of F major, crisp wooden fish (mokugyo)
+hits as the main percussion alongside a dusty sampled drum break,
+jazzy upright bass walking line, muted trumpet stabs on the bridge,
+brushed Rhodes chords, vinyl crackle, slightly brighter and more
+rhythm-forward than typical lo-fi, no vocals, feels like walking
+through a temple courtyard at noon, light and playful, suited for
+short break sessions between focus blocks, 150 seconds.
+
+------------------------------------------------------------
+CLI
+------------------------------------------------------------
+replicate run minimax/music-2.6 \
+  -i prompt="..." \
+  -i is_instrumental=true \
+  -i sample_rate=44100 \
+  -i audio_format=mp3 \
+  > lofi-woodfish-boombap-04.mp3

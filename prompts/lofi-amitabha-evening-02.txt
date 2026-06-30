@@ -1,0 +1,51 @@
+南無阿彌陀佛・晚課 Lofi · lofi-amitabha-evening-02
+============================================================
+
+Category : focus
+Recommended R2 key : tracks/lofi-amitabha-evening-02.mp3
+Replicate model    : minimax/music-2.6
+is_instrumental    : false   (用 lyrics 帶入唸佛聲作為 texture)
+sample_rate        : 44100
+audio_format       : mp3
+
+------------------------------------------------------------
+prompt
+------------------------------------------------------------
+Warm lo-fi hip-hop, 68 BPM, key of D minor, jazz piano forward with a slow
+walking upright bass, brushed drum kit, late-night Buddhist temple ambience,
+soft candle-flame crackle, distant wood-fish (mokugyo) every two bars,
+vinyl crackle and warm tape saturation, sampled chant of "Namo Amitabha"
+pitched down and panned wide as ambient texture, cozy evening-prayer mood,
+180 seconds.
+
+------------------------------------------------------------
+lyrics (Replicate 的 lyrics 欄位；用結構 tag 控制段落)
+------------------------------------------------------------
+[Intro]
+(soft wood-fish, single piano chord, candle crackle)
+
+[Verse]
+南無阿彌陀佛 南無阿彌陀佛
+南無阿彌陀佛 南無阿彌陀佛
+(chant treated as wide-panned texture, no lead melody)
+
+[Chorus]
+(piano chords swell, brushed drums enter, vinyl crackle layer up)
+南無阿彌陀佛
+
+[Bridge]
+(strip back to upright bass and distant chant)
+
+[Outro]
+(slow fade with wood-fish hits and reverb tail)
+
+------------------------------------------------------------
+CLI
+------------------------------------------------------------
+replicate run minimax/music-2.6 \
+  -i prompt="..." \
+  -i lyrics="..." \
+  -i is_instrumental=false \
+  -i sample_rate=44100 \
+  -i audio_format=mp3 \
+  > lofi-amitabha-evening-02.mp3
